@@ -1,0 +1,30 @@
+{
+  "agents": [
+    {
+      "agent_id": "6999621cbbc45d3372ca0b0d",
+      "agent_name": "Certificate Renewal Agent",
+      "model": "gpt-4.1",
+      "provider_id": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["SLACK_CHAT_POST_MESSAGE"],
+      "file_output": false,
+      "image_output": false,
+      "voice_output": false
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "69996223399dfadeac37e2b7",
+      "agent_id": "6999621cbbc45d3372ca0b0d",
+      "agent_name": "Certificate Renewal Agent",
+      "cron_expression": "0 2 * * *",
+      "timezone": "UTC",
+      "message": "Execute daily SSL certificate scan and renewal cycle. Scan all tracked certificates, renew any expiring within threshold, deploy renewed certificates, and send Slack notification with results summary.",
+      "is_active": true,
+      "next_run_time": "2026-02-22T02:00:00Z"
+    }
+  ],
+  "schedule_cron": "0 2 * * *",
+  "schedule_timezone": "UTC"
+}

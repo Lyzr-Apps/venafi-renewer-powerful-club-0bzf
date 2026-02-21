@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Scheduled Trigger / Manual Scan",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "cert_renewal_agent",
+      "type": "Agent",
+      "label": "Certificate Renewal Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Dashboard Update + Slack Notification",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "cert_renewal_agent"
+    },
+    {
+      "source": "cert_renewal_agent",
+      "target": "output_node"
+    }
+  ]
+}

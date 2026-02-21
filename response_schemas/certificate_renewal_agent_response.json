@@ -1,0 +1,76 @@
+{
+  "agent_name": "Certificate Renewal Agent",
+  "agent_id": "6999621cbbc45d3372ca0b0d",
+  "description": "Monitors SSL certificate expiry dates via Venafi API, initiates proactive renewal for certificates within the configured threshold, retrieves renewed certificates, deploys them to target web servers, and sends Slack notifications on success or failure",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": {
+      "total_certificates": "number",
+      "valid": "number",
+      "expiring_soon": "number",
+      "expired": "number",
+      "renewed": "number",
+      "failed": "number",
+      "scan_timestamp": "string",
+      "next_scan": "string"
+    },
+    "certificates": [
+      {
+        "domain": "string",
+        "server": "string",
+        "issuer": "string",
+        "expiry_date": "string",
+        "days_remaining": "number",
+        "status": "string",
+        "last_renewed": "string",
+        "error_message": "string"
+      }
+    ],
+    "renewal_history": [
+      {
+        "timestamp": "string",
+        "domain": "string",
+        "action": "string",
+        "result": "string",
+        "details": "string"
+      }
+    ],
+    "message": "string"
+  },
+  "example_response": {
+    "summary": {
+      "total_certificates": 0,
+      "valid": 0,
+      "expiring_soon": 0,
+      "expired": 0,
+      "renewed": 0,
+      "failed": 0,
+      "scan_timestamp": "sample string",
+      "next_scan": "sample string"
+    },
+    "certificates": [
+      {
+        "domain": "sample string",
+        "server": "sample string",
+        "issuer": "sample string",
+        "expiry_date": "sample string",
+        "days_remaining": 0,
+        "status": "sample string",
+        "last_renewed": "sample string",
+        "error_message": "sample string"
+      }
+    ],
+    "renewal_history": [
+      {
+        "timestamp": "sample string",
+        "domain": "sample string",
+        "action": "sample string",
+        "result": "sample string",
+        "details": "sample string"
+      }
+    ],
+    "message": "sample string"
+  }
+}
